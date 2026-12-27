@@ -1,0 +1,39 @@
+# Corvus Duo Labs website
+
+Next.js (App Router), TypeScript and Tailwind CSS.
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Runs the site locally |
+| `npm run check:content` | Lists everything still missing or unconfirmed |
+| `npm run build:preview` | Builds with placeholders allowed; search engines are told to stay out |
+| `npm run build` | Builds for launch; stops if anything is missing or unconfirmed |
+| `npm run art` | Re-renders the site images (macOS, needs clang; about a minute) |
+
+## Changing content
+
+All text lives in `src/content`. Page components do not need to change.
+
+- `todo("...")` marks information nobody has supplied. Replace it with the real value.
+- `draft: true` marks text written for you. Read it, correct it, then delete the line.
+- Projects are in `projects.ts`. Leave `outcomes` out unless the result was measured.
+- The Work and Labs links appear in the navigation once `projects.ts` or `labs.ts` has an entry.
+
+## Contact form
+
+Copy `.env.example` to `.env.local` and fill it in. Email goes through Resend; to use another
+provider, change only `src/lib/mail.ts`. Set the values before building, because the contact page
+decides at build time whether to show its "not connected" notice.
+
+## Images and logo
+
+- `src/images` is artwork rendered by the code in `art`, except the raven, which is supplied in
+  `design/raven-original.webp`. To change the raven, replace that file and run `npm run art`.
+  To use a photograph for another image, replace it in `src/images` and keep its name.
+- `public/brand` holds an SVG traced from `design/logo-original.png`. Replace it with the designer's
+  vector file if one exists.
+- `design/homepage-reference.webp` is the style reference only. No part of it is used on the site.
+
+## Design tokens
+
+Colours, fonts and type sizes are at the top of `src/app/globals.css`.
