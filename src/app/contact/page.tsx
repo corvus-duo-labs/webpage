@@ -1,20 +1,18 @@
 import type { Metadata } from "next";
-import { ContactForm } from "@/components/ContactForm";
+import Link from "next/link";
 import { isPlaceholder, Text } from "@/components/Text";
-import { PageHeader } from "@/components/ui";
+import { ArrowIcon, buttonClass, PageHeader } from "@/components/ui";
 import { afterEnquiry } from "@/content/process";
 import { site } from "@/content/site";
-import { mailIsConfigured } from "@/lib/mail";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Tell Corvus Duo Labs about a problem worth solving. Send a project enquiry straight to the founders.",
+  description: "Tell Corvus Duo Labs about a problem worth solving. Email a project enquiry straight to the founders.",
   alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   const details = [
-    { label: "Email", value: site.email, href: `mailto:${site.email}` },
     { label: "LinkedIn", value: site.linkedin, href: site.linkedin },
     { label: "Based in", value: site.region },
   ];
@@ -25,12 +23,23 @@ export default function ContactPage() {
       </PageHeader>
       <div className="shell grid gap-20 pb-32 lg:grid-cols-[7fr_4fr] lg:gap-24">
         <div>
-          {!mailIsConfigured() && (
-            <p className="mb-9 rounded-[3px] border border-dashed border-steel px-5 py-4 text-muted">
-              This form is not connected to an inbox yet, so messages cannot be delivered.
-            </p>
-          )}
-          <ContactForm />
+          <h2 className="text-h3 font-semibold">Send us an email</h2>
+          <p className="mt-5 max-w-[56ch] text-lg text-muted">
+            Tell us who you are, what you are trying to solve, and any budget or timeline you already have in mind.
+          </p>
+          <p className="mt-8 text-lg">
+            {isPlaceholder(site.email) ? (
+              <Text>{site.email}</Text>
+            ) : (
+              <a href={`mailto:${site.email}?subject=Project%20enquiry`} className={buttonClass}>
+                {site.email}
+                <ArrowIcon arrow="right" />
+              </a>
+            )}
+          </p>
+          <p className="mt-8 max-w-[44ch] text-sm text-muted">
+            We use your details only to respond to you. See the <Link href="/privacy" className="text-white underline underline-offset-4 hover:text-bright">Privacy Policy</Link>.
+          </p>
         </div>
         <aside className="space-y-14">
           <section>
@@ -45,7 +54,7 @@ export default function ContactPage() {
             </ol>
           </section>
           <section>
-            <h2 className="text-h4 font-semibold">Reach us directly</h2>
+            <h2 className="text-h4 font-semibold">Elsewhere</h2>
             <dl className="mt-5 space-y-4">
               {details.map(({ label, value, href }) => (
                 <div key={label}>

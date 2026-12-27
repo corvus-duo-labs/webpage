@@ -1,8 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  poweredByHeader: false,
-  images: { formats: ["image/avif", "image/webp"], qualities: [75, 85] },
+  // GitHub Pages serves plain files: build to `out`, with no image server.
+  output: "export",
+  trailingSlash: true,
+  images: { unoptimized: true, qualities: [75, 85] },
   turbopack: {
     rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } },
   },

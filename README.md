@@ -19,11 +19,17 @@ All text lives in `src/content`. Page components do not need to change.
 - Projects are in `projects.ts`. Leave `outcomes` out unless the result was measured.
 - The Work and Labs links appear in the navigation once `projects.ts` or `labs.ts` has an entry.
 
-## Contact form
+## Contact
 
-Copy `.env.example` to `.env.local` and fill it in. Email goes through Resend; to use another
-provider, change only `src/lib/mail.ts`. Set the values before building, because the contact page
-decides at build time whether to show its "not connected" notice.
+The contact page links to `site.email` in `src/content/site.ts`. GitHub Pages runs no server code, so
+there is no contact form.
+
+## Hosting
+
+Every push to `main` builds the site and publishes it to GitHub Pages at https://corvusduo.com
+(`.github/workflows/deploy.yml`). The workflow uses `build:preview`, so placeholders are visible and
+search engines are told to stay out. To launch, resolve everything `npm run check:content` lists, then
+change `build:preview` to `build` in the workflow.
 
 ## Images and logo
 

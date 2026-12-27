@@ -5,10 +5,11 @@ import type { ReactNode } from "react";
 import { ContactCTA } from "@/components/ContactCTA";
 import { Text } from "@/components/Text";
 import { Eyebrow, TextLink } from "@/components/ui";
-import { projects } from "@/content/projects";
+import { hasProjects, projects } from "@/content/projects";
 
 export const dynamicParams = false;
-export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }));
+// A static export needs at least one path, so an empty list builds one not-found page.
+export const generateStaticParams = () => (hasProjects ? projects.map(({ slug }) => ({ slug })) : [{ slug: "none" }]);
 
 const find = async (params: Promise<{ slug: string }>) => {
   const { slug } = await params;
