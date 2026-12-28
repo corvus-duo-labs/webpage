@@ -1,5 +1,5 @@
 export const hero = {
-  eyebrow: "Independent engineering studio",
+  eyebrow: "Independent engineering labs",
   headline: ["Engineering", "solutions for"],
   highlight: "complex problems.",
   body: "We design, build and scale intelligent systems, digital products and enterprise solutions that create real impact.",
@@ -15,7 +15,7 @@ export const capabilities = [
 export const servicesIntro = {
   eyebrow: "What we do",
   heading: "From ideas to reliable systems.",
-  body: "A technology studio working at the intersection of engineering, product development and domain expertise.",
+  body: "A technology lab working at the intersection of engineering, product development and domain expertise.",
 };
 
 export const approach = {

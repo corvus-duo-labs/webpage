@@ -7,7 +7,7 @@ import { about } from "@/content/about";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Corvus Duo Labs is a founder-led engineering studio. What the name means, how we work and who is behind it.",
+  description: "Corvus Duo Labs is a founder-led engineering lab. How we work and who is behind it.",
   alternates: { canonical: "/about" },
 };
 
@@ -29,17 +29,6 @@ export default function AboutPage() {
         ))}
       </section>
       <ContactCTA />
-
-      <section aria-label="What the name means" className="shell py-20 lg:py-28">
-        <dl className="grid border-y border-line md:grid-cols-3">
-          {about.name.map(({ term, meaning }) => (
-            <div key={term} className="rise border-line py-10 not-last:border-b md:px-10 md:not-last:border-r md:not-last:border-b-0 md:first:pl-0">
-              <dt className="font-display text-h2 font-semibold">{term}</dt>
-              <dd className="mt-4 max-w-[34ch] text-muted">{meaning}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
     </>
   );
 }

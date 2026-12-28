@@ -7,5 +7,7 @@
 // live by accident. `npm run build:preview` allows both.
 export const todo = (label: string) => `[${label}]`;
 
+export const isPlaceholder = (text: string) => text.startsWith("[");
+
 export const isPreview =
   process.env.ALLOW_PLACEHOLDERS === "1" || process.env.NODE_ENV === "development";

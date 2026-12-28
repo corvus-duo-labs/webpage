@@ -13,7 +13,7 @@ const mono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], w
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} | Independent engineering studio`, template: `%s | ${site.name}` },
+  title: { default: `${site.name} | Independent engineering labs`, template: `%s | ${site.name}` },
   description: site.description,
   openGraph: { type: "website", siteName: site.name, locale: "en" },
   twitter: { card: "summary_large_image" },

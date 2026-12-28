@@ -4,7 +4,6 @@ import { FAQ } from "@/components/FAQ";
 import { ProcessStep } from "@/components/ProcessStep";
 import { SecurityPrinciples } from "@/components/SecurityPrinciples";
 import { serviceIcons } from "@/components/ServiceCard";
-import { Text } from "@/components/Text";
 import { Eyebrow, PageHeader, TextLink } from "@/components/ui";
 import { engagementModels, stages } from "@/content/process";
 import { services, type Service } from "@/content/services";
@@ -74,7 +73,6 @@ function ServiceDetail({ service }: { service: Service }) {
     ["Who it is for", service.audience],
     ["How we approach it", service.methods],
     ["Typical stages", service.stages],
-    ["Technologies", service.technologies],
   ];
   return (
     <section id={service.slug} className="shell">
@@ -95,7 +93,7 @@ function ServiceDetail({ service }: { service: Service }) {
             {rows.map(([term, text]) => (
               <div key={term} className="grid gap-2 border-b border-line py-6 first:pt-0 sm:grid-cols-[11rem_1fr] sm:gap-6">
                 <dt className="font-semibold">{term}</dt>
-                <dd className="text-muted"><Text>{text}</Text></dd>
+                <dd className="text-muted">{text}</dd>
               </div>
             ))}
           </dl>

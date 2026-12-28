@@ -10,5 +10,3 @@ export function Text({ children }: { children: string }) {
     ),
   );
 }
-
-export const isPlaceholder = (text: string) => text.startsWith("[");

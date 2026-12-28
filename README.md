@@ -21,8 +21,10 @@ All text lives in `src/content`. Page components do not need to change.
 
 ## Contact
 
-The contact page links to `site.email` in `src/content/site.ts`. GitHub Pages runs no server code, so
-there is no contact form.
+GitHub Pages runs no server code, so Web3Forms delivers the contact form to the inbox. To connect it,
+request an access key at https://web3forms.com with the company email address, then set `formKey` in
+`src/content/site.ts`. The key is meant to be public. Until it is set, the form opens the visitor's
+email app with the message filled in.
 
 ## Hosting
 
