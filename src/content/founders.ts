@@ -19,7 +19,7 @@ export const founders: Founder[] = [
     // Do not name the employer.
     experience: "4 years at a multinational company",
     expertise: ["Enterprise Software Engineering", "Identity & Access Management", "Systems Integration"],
-    location: "Chennai, India",
+    location: "India",
     email: "santhosh@corvusduo.com",
   },
   {

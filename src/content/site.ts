@@ -9,7 +9,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/company/corvus-duo-labs",
   // Web3Forms access key for the contact form. It is meant to be public.
   formKey: todo("WEB3FORMS ACCESS KEY"),
-  region: "Chennai, India and Chemnitz, Germany",
+  region: "Chennai, India",
 };
 
 export const formIsConnected = !isPlaceholder(site.formKey);
